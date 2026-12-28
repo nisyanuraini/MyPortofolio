@@ -29,6 +29,11 @@ h3{font-size:17px;font-weight:500;color:var(--plum)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 30px}
 .pics{display:flex;gap:10px;overflow-x:auto;margin-top:12px}.pics img{height:130px;border-radius:4px}
 .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0 4px}.bar i{height:12px;border-radius:3px;background:#dbe4f3}.bar i.isi{background:linear-gradient(90deg,var(--rose),var(--pink))}
+.serti{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.kartu{background:#fff;border:1px solid #3a7bc844;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px #08103814;display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:4/3;background:#dcecff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.thumb a{position:absolute;inset:0;background:#eef5ff}.thumb img{width:100%;height:100%;object-fit:contain}
+.isi-kartu{padding:14px 16px 18px;font-size:13px}.isi-kartu h3{margin:4px 0;line-height:1.4}.buka{display:inline-block;margin-top:10px;color:var(--rose);font-weight:700}
 footer{text-align:center;padding:30px 0 6px}
 @media(max-width:860px){.card{grid-template-columns:1fr}.side{flex-direction:row;justify-content:center;flex-wrap:wrap}.side a{writing-mode:horizontal-tb}.photo{min-height:360px;max-height:440px}
 nav,.head,.cols>*{padding-left:22px;padding-right:22px}.cols,.item{grid-template-columns:1fr}.cols>dl+div{border:0}}
@@ -61,7 +66,7 @@ function render(D,foto){
  h+="<main><section id='pengalaman'><h2>Pengalaman</h2>"+D.Pengalaman.map(function(x){return"<article class='item'><div class='when'>"+esc(x.periode)+"</div><div><h3>"+esc(x.judul)+"</h3><p>"+esc(x.deskripsi)+"</p>"+tags(list(x.tag))+"<div class='pics' data-f='"+esc(x.folder_foto)+"'></div></div></article>"}).join("")+"</section>";
  h+="<section id='keahlian'><h2>Keahlian</h2><div class='grid'>"+D.Keahlian.map(function(k){var n=Math.round(+k.level)||0;n=Math.min(5,Math.max(0,n));return"<div><h3>"+esc(k.keahlian)+"</h3>"+(n?"<div class='bar' role='img' aria-label='Level "+n+" dari 5'>"+"<i class='isi'></i>".repeat(n)+"<i></i>".repeat(5-n)+"</div><span class='when'>Level "+n+" dari 5</span>":"")+"<p>"+esc(k.keterangan)+"</p></div>"}).join("")+"</div></section>";
  h+="<section id='pendidikan'><h2>Pendidikan</h2>"+D.Pendidikan.map(function(e){return"<article class='item'><div class='when'>"+esc(e.periode)+"</div><div><h3>"+esc(e.sekolah)+"</h3><p>"+esc(e.jurusan)+". "+esc(e.keterangan)+"</p></div></article>"}).join("")+"</section>";
- h+="<section id='sertifikat'><h2>Sertifikat</h2><div class='grid'>"+D.Sertifikat.map(function(c){var i=id(c.file_id);return"<div><h3>"+esc(c.judul)+"</h3><p class='when'>"+esc(c.tahun)+" "+esc(c.keterangan)+"</p>"+(i?"<div class='tags'><a target='_blank' rel='noopener' href='https://drive.google.com/file/d/"+encodeURIComponent(i)+"/view'>Lihat sertifikat</a></div>":"")+"</div>"}).join("")+"</div></section>";
+ h+="<section id='sertifikat'><h2>Sertifikat</h2><div class='serti'>"+D.Sertifikat.map(function(c){var i=c.file_id?id(c.file_id):"",u="https://drive.google.com/file/d/"+encodeURIComponent(i)+"/view";return"<article class='kartu'><div class='thumb'><span>Pratinjau belum tersedia</span>"+(i?"<a target='_blank' rel='noopener' href='"+u+"'><img loading='lazy' alt='"+esc(c.judul)+"' src='"+esc(img(i,"w600"))+"' onerror='this.parentNode.remove()'></a>":"")+"</div><div class='isi-kartu'><p class='when'>"+esc(c.tahun)+"</p><h3>"+esc(c.judul)+"</h3><p>"+esc(c.keterangan)+"</p>"+(i?"<a class='buka' target='_blank' rel='noopener' href='"+u+"'>Lihat sertifikat</a>":"")+"</div></article>"}).join("")+"</div></section>";
  h+="<section id='kontak'><h2>Kontak</h2><p>Mari terhubung untuk peluang kerja dan kolaborasi.</p><div class='tags'><a href='mailto:"+esc(p.email)+"'>"+esc(p.email)+"</a>"+links.map(function(l){return"<a target='_blank' rel='noopener' href='"+esc(l.url)+"'>"+esc(l.label)+"</a>"}).join("")+"</div></section></main><footer>"+esc(nama)+"</footer>";
  document.getElementById("app").innerHTML=h;galeri();
 }
